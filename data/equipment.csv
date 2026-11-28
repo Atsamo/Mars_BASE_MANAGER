@@ -1,0 +1,6 @@
+name,produces,amount_per_day,energy_kwh_per_day,solar,working
+Solar array A,energy,50,0,yes,yes
+Solar array B,energy,50,0,yes,yes
+Water recycler,water,8,12,no,yes
+Oxygen generator,oxygen,2.4,15,no,yes
+Greenhouse,food,1.0,20,no,yes

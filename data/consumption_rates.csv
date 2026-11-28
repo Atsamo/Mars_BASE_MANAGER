@@ -1,0 +1,5 @@
+resource,unit,per_person_per_day,source
+oxygen,kg,0.82,NASA Life Support BVAD (oxygen consumed per crew member per day)
+water,kg,2.50,NASA Life Support BVAD (potable water per crew member per day)
+food,kg,1.51,NASA Life Support BVAD (edible food per crew member per day)
+energy,kWh,10.0,Project assumption (personal and habitat electricity share)

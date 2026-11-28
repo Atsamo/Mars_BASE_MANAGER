@@ -1,0 +1,70 @@
+"""The crew of the base: who lives here, and how much they consume.
+
+Each astronaut is a dictionary:
+    {"name": "Amina Diallo", "role": "Commander", "activity": "normal"}
+
+The activity level changes consumption: an astronaut doing heavy work
+outside breathes and drinks more than one resting inside.
+"""
+import os
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+CREW_FILE = os.path.join(DATA_DIR, "crew.csv")
+RATES_FILE = os.path.join(DATA_DIR, "consumption_rates.csv")
+
+# Multiplier applied to the per-person rates (project assumption, see README)
+ACTIVITY_LEVELS = {"rest": 0.85, "normal": 1.0, "intense": 1.25}
+
+
+def load_rates(path=RATES_FILE):
+    """PROVIDED. Return {"oxygen": 0.82, "water": 2.5, "food": 1.51, "energy": 10.0}."""
+    rates = {}
+    with open(path, encoding="utf-8") as file:
+        file.readline()
+        for line in file:
+            fields = line.strip().split(",")
+            if len(fields) >= 3:
+                rates[fields[0]] = float(fields[2])
+    return rates
+
+
+def load_crew(path=CREW_FILE):
+    """Read crew.csv (columns: name,role,activity) and return a list of
+    astronaut dictionaries. Skip the header line and empty lines."""
+    # TODO(S2.1): open, skip header, split each line into 3 fields.
+    raise NotImplementedError("TODO S2.1")
+
+
+def find_member(crew, name):
+    """Return the astronaut whose name matches (ignore upper/lower case and
+    spaces around), or None."""
+    # TODO(S2.2)
+    raise NotImplementedError("TODO S2.2")
+
+
+def add_member(crew, name, role, activity="normal"):
+    """Add a new astronaut at the end of the list and return it.
+    Raise ValueError if:
+    - the name is empty (after strip)
+    - an astronaut with the same name already exists (use find_member)
+    - the activity is not one of ACTIVITY_LEVELS"""
+    # TODO(S2.3): three checks, then append.
+    raise NotImplementedError("TODO S2.3")
+
+
+def remove_member(crew, name):
+    """Remove the astronaut from the list and return his/her dictionary.
+    Raise KeyError if nobody has that name."""
+    # TODO(S2.4)
+    raise NotImplementedError("TODO S2.4")
+
+
+def crew_daily_needs(crew, rates):
+    """Total consumption of the whole crew for ONE day, per resource:
+        need[resource] = sum over astronauts of rates[resource] * multiplier
+    where multiplier = ACTIVITY_LEVELS[astronaut activity].
+    Return a dictionary with the same keys as rates.
+    Example: 2 astronauts, one "normal" and one "rest", oxygen rate 0.82:
+             oxygen need = 0.82 * 1.0 + 0.82 * 0.85 = 1.517"""
+    # TODO(S2.5): start every resource at 0.0, then two nested loops.
+    raise NotImplementedError("TODO S2.5")
