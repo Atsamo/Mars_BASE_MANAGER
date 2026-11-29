@@ -47,6 +47,11 @@ def find_member(crew, name):
     """Return the astronaut whose name matches (ignore upper/lower case and
     spaces around), or None."""
     # TODO(S2.2)
+    target_name = name.strip().lower() #Removes leading and trailing spaces and converts the name to lower case.
+    for astronaut in crew: #Loops through each astronaut in the crew list.
+        if astronaut["name"].strip().lower() == target_name: #Used to compare all astronouts in the crew with the target_name and ignors spaces with .strip() and converts to lower case with .lower().
+            return  astronaut#Returns the astronaut if the name matches.
+    return None #Returns None if no astronaut matches the target_name.
     raise NotImplementedError("TODO S2.2")
 
 

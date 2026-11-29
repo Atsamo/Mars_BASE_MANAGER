@@ -35,6 +35,17 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **What went wrong / what I learned:** the starting code i built returned a single dictionary and not a list. A value error was also encountered  becuase i wanted to convert a string to a float. I had to change crew = {} to crew= [] in the marsbase/crew.py line 34. I also learnt the function of  fields = line.strip().split(",") , which cleaned all spaces in the string and splited it into a list and each element ends where there was a "," in the string due to split.
 
-**Tests passing:** 6 / 47, (1/ 9 for Session 2)
+**Tests passing:** 6 / 47, (1 / 9 for Session 2)
 
 **Next time:** I will be working on the crew.py code to find a crew member and his role.
+
+## Session 2.2 - 2026-11-29
+
+**Goal:** Create the function find_member , so it can create the find a particular member of the crew.
+
+**What I did:** I created the function so that it can find if some one is in the crew with his / her name and if yes it will give his role else it returns None.
+**What went wrong / what I learned:**  The starting code for the function could not match the names clearly. This was becuase i ommited the .lower() in marsbase/crew.py line 50 and 52. I learnt the use of a new built-in string method .lower() to make all letters in a string small. I also encountered and error becuase i returned a string instead of returning the whole dictionary in marsbase/crew.py line 53. 
+
+**Tests passing:** 7 / 47, (2 / 9 for Session 2)
+
+**Next time:** I will be working on the crew.py code to add a new crew member to the crew at the end of the list.
