@@ -4,7 +4,7 @@ This project was built during a mentored program (November to December 2026).
 This file separates the work of the author from the starting material provided by
 the mentor.
 
-## Author: [YOUR NAME]
+## Author: Pleroma Raziel Atsamo Nsibam
 
 **C engine (`csrc/sim_core.c`)**
 - `clamp_stock`, `simulate_day`, `days_of_autonomy`, `storm_factor`
