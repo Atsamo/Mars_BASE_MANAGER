@@ -24,3 +24,17 @@ One entry per work session, written by me at the end of the session, in my own w
 **Tests passing:** 5 / 47
 
 **Next time:** I will be working on the crew.py code to manage the crew.
+
+## Session 2 - 2026-11-28
+
+## Session 2.1 - 2026-11-28
+
+**Goal:** Create the function Load_crew , so it can create the crew
+
+**What I did:** I created the function so that it can read through crew.csv , skips the header and empty lines, and return a list of dictionaries giving information on each member.
+
+**What went wrong / what I learned:** the starting code i built returned a single dictionary and not a list. A value error was also encountered  becuase i wanted to convert a string to a float. I had to change crew = {} to crew= [] in the marsbase/crew.py line 34. I also learnt the function of  fields = line.strip().split(",") , which cleaned all spaces in the string and splited it into a list and each element ends where there was a "," in the string due to split.
+
+**Tests passing:** 6 / 47, (1/ 9 for Session 2)
+
+**Next time:** I will be working on the crew.py code to find a crew member and his role.

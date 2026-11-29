@@ -32,6 +32,14 @@ def load_crew(path=CREW_FILE):
     """Read crew.csv (columns: name,role,activity) and return a list of
     astronaut dictionaries. Skip the header line and empty lines."""
     # TODO(S2.1): open, skip header, split each line into 3 fields.
+    crew = []# This is the list of dictionaries which show the astronust's name, role and activity.
+    with open(path, encoding="utf-8") as file:#Automatically open and close it after usage.
+        file.readline()#Ignores the first line.
+        for line in file:#Loops through each line of the cvs file.
+            fields = line.strip().split(",")#Converst each line to a list. Strip() remove leading or ending spaces. Split(",") cuts the string to a list at the point where there is a coma
+            if len(fields) == 3:#Takes only rows in the correct forms(3 fields).
+                crew.append({"name": fields[0], "role": fields[1], "activity": fields[2]})#appends the dictionary to the end of crew list.
+    return crew # returns the new list.
     raise NotImplementedError("TODO S2.1")
 
 
