@@ -62,6 +62,16 @@ def add_member(crew, name, role, activity="normal"):
     - an astronaut with the same name already exists (use find_member)
     - the activity is not one of ACTIVITY_LEVELS"""
     # TODO(S2.3): three checks, then append.
+    target_name = name.strip().lower() #Removes leading and trailing spaces and converts to lower case.
+    expeted_activities = ACTIVITY_LEVELS.keys()#Gets the expected activities from the ACTIVITY_LEVELS dictionary.
+    if not target_name:
+        raise ValueError("Name cannot be empty")
+    if find_member(crew, name):
+        raise ValueError("An astronaut with the same name already exists")
+    if activity not in expeted_activities:
+        raise ValueError("Activity is not in the expected activities")
+    crew.append({"name": name.strip(), "role": role.strip(), "activity": activity.strip()})#Appends a dictionarr with the information about the new astronaut.
+    return crew[-1]#Returns the last astronaut in the crew list, which is the newly added astronaut.
     raise NotImplementedError("TODO S2.3")
 
 

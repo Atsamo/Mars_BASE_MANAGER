@@ -35,7 +35,7 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **What went wrong / what I learned:** the starting code i built returned a single dictionary and not a list. A value error was also encountered  becuase i wanted to convert a string to a float. I had to change crew = {} to crew= [] in the marsbase/crew.py line 34. I also learnt the function of  fields = line.strip().split(",") , which cleaned all spaces in the string and splited it into a list and each element ends where there was a "," in the string due to split.
 
-**Tests passing:** 6 / 47, (1 / 9 for Session 2)
+**Tests passing:** 6 / 47, (1 / 10 for Session 2)
 
 **Next time:** I will be working on the crew.py code to find a crew member and his role.
 
@@ -44,8 +44,21 @@ One entry per work session, written by me at the end of the session, in my own w
 **Goal:** Create the function find_member , so it can create the find a particular member of the crew.
 
 **What I did:** I created the function so that it can find if some one is in the crew with his / her name and if yes it will give his role else it returns None.
+
 **What went wrong / what I learned:**  The starting code for the function could not match the names clearly. This was becuase i ommited the .lower() in marsbase/crew.py line 50 and 52. I learnt the use of a new built-in string method .lower() to make all letters in a string small. I also encountered and error becuase i returned a string instead of returning the whole dictionary in marsbase/crew.py line 53. 
 
-**Tests passing:** 7 / 47, (2 / 9 for Session 2)
+**Tests passing:** 7 / 47, (2 / 10 for Session 2)
 
 **Next time:** I will be working on the crew.py code to add a new crew member to the crew at the end of the list.
+
+## Session 2.3 - 2026 - 11 - 30
+
+**Goal:** Create the function add_member , so that it can add an astronaut at the end of the crew.
+
+**What I did:** I created the function so that it can add an astronaut to the end of the crew and display it and if you dont add a name, it will raise an error.
+
+**What went wrong / what I learned:** The starting code i  built for the function did not return the crew becuase i forgot the return statement. Also the code returned the whole crew list instead of the newly appended astronaut which caused an error during the testing. Also the code did not remove the spaces when appending the new member name. I learned that python is really sensitive when it comes to strings and that even a space can cuase an error in the code.
+
+**Tests passing:** 11 / 47, (6 / 10 for Session 2)
+
+**Next time:** I will be working on the crew.py code to remove a member for the crew and raise an error if his name is not there.
