@@ -97,4 +97,5 @@ def crew_daily_needs(crew, rates):
     Example: 2 astronauts, one "normal" and one "rest", oxygen rate 0.82:
              oxygen need = 0.82 * 1.0 + 0.82 * 0.85 = 1.517"""
     # TODO(S2.5): start every resource at 0.0, then two nested loops.
+    
     raise NotImplementedError("TODO S2.5")
