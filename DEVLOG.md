@@ -25,7 +25,7 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **Next time:** I will be working on the crew.py code to manage the crew.
 
-## Session 2 - 2026-11-28
+## Session 2 - 2026-11-28 to 2026 - 12 - 1
 
 ## Session 2.1 - 2026-11-28
 
@@ -86,3 +86,5 @@ One entry per work session, written by me at the end of the session, in my own w
 **Tests passing:** 15 / 47, (10 / 10 for Session 2)
 
 **Next time:** I will be working on a completely different part of the code marsbase\inventory.py.
+
+# Session 3
