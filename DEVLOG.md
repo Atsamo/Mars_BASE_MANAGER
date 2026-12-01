@@ -62,3 +62,15 @@ One entry per work session, written by me at the end of the session, in my own w
 **Tests passing:** 11 / 47, (6 / 10 for Session 2)
 
 **Next time:** I will be working on the crew.py code to remove a member for the crew and raise an error if his name is not there.
+
+## Session 2.4 - 2026 - 12 - 01
+
+**Goal:** Create the function remove_member , so that you can remove an astronaut from the crew.
+
+**What I did:** I created the function so that it can remove an astronuat from the crew using his or her name and raise an error if his name is not there.
+
+**What went wrong / what I learned:** The function could not delete the astronaut becuase it did not take the right range in the remove_member function. Also i noticed i used the return out of the for loop making the loop to repeat with a shorter list that before. Also i returned the whole crew instead of returning the removed astronuat. I learnt that before starting an exercise i should read and try to focus well on what is required. I also learnt to focus well on loops as they easily give errors when you mess up with range()
+
+**Tests passing:** 12 / 47, (7 / 10 for Session 2)
+
+**Next time:** I will be working on the crew.py code to control the consumption of resources per day.

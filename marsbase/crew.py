@@ -79,6 +79,13 @@ def remove_member(crew, name):
     """Remove the astronaut from the list and return his/her dictionary.
     Raise KeyError if nobody has that name."""
     # TODO(S2.4)
+    if not find_member(crew, name):
+        raise KeyError("No astronaut has that name")
+    for i in range(len(crew)):
+        if name.strip().lower() == crew[i]["name"].strip().lower():
+            deleted_astronaut = crew[i]
+            del crew[i]
+            return deleted_astronaut
     raise NotImplementedError("TODO S2.4")
 
 
