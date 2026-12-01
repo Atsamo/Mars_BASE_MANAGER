@@ -41,6 +41,7 @@ assistant (Claude, by Anthropic).
 - No AI was used to create any function  listed in the author section. AI assistant(Gemni AI) was only used as a support too to help comprehend the function of certain line of code in python.
 - I used AI to get a list of all string methods to use for my function.
 - I used my AI assistant not to generate function but to review the concept of strings in python which can be trickish. 
+- I used my AI assistant to understand the material provided by my mentor.
 <!-- STUDENT: describe YOUR OWN use of AI honestly, for example:
 "I did not use AI to write the functions listed in the Author section." -->
 

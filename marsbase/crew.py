@@ -97,5 +97,13 @@ def crew_daily_needs(crew, rates):
     Example: 2 astronauts, one "normal" and one "rest", oxygen rate 0.82:
              oxygen need = 0.82 * 1.0 + 0.82 * 0.85 = 1.517"""
     # TODO(S2.5): start every resource at 0.0, then two nested loops.
-    
+    #rates is a dictionary which give the consumption per day per parson for a resource. crew is a list of dictionary about the various astronauts. From crew we can get the activity for each astronaut ; normal, intense or rest. Now from the very first dictionary each activity has their consumption level. for example normal will consume a particular resource for 1 person, rest will consume 0.85 of what one person consumes for a resource and intense will consume 1.25 of what one person consumes for a resource. So we can get the total consumption for a resource by multiplying the consumption rate for a resource. Hence, the rate of consumption perday for a person is rate[resource]*activity level for that astronaut. Now we can get the total consumption for a resource by summing up the consumption for each astronaut in the crew.
+    needs = {}
+    for resource in rates:
+        needs[resource] = 0.0
+    for astronaut in crew:
+        activity_multiplier = ACTIVITY_LEVELS[astronaut["activity"]] # Gets the multiplier for the activity level from the ACTIVITY_LEVELS dictionary.
+        for resource in rates:
+            needs[resource] += (activity_multiplier)*(rates[resource]) # Calculates the total consumption for each resource by multiplying the rate by the activity multiplier and adding it to the needs dictionary.
+    return needs # Returns the total consumption for each resource for the whole crew.
     raise NotImplementedError("TODO S2.5")

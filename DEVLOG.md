@@ -69,8 +69,20 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **What I did:** I created the function so that it can remove an astronuat from the crew using his or her name and raise an error if his name is not there.
 
-**What went wrong / what I learned:** The function could not delete the astronaut becuase it did not take the right range in the remove_member function. Also i noticed i used the return out of the for loop making the loop to repeat with a shorter list that before. Also i returned the whole crew instead of returning the removed astronuat. I learnt that before starting an exercise i should read and try to focus well on what is required. I also learnt to focus well on loops as they easily give errors when you mess up with range()
+**What went wrong / what I learned:** The function could not delete the astronaut becuase it did not take the right range in the remove_member function. Also i noticed i used the return out of the for loop making the loop to repeat with a shorter list that before. Also i returned the whole crew instead of returning the removed astronuat. I learnt that before starting an exercise i should read and try to focus well on what is required. I also learnt to focus well on loops as they easily give errors when you mess up with range(). My mentor also helped me during the debuging process.
 
 **Tests passing:** 12 / 47, (7 / 10 for Session 2)
 
 **Next time:** I will be working on the crew.py code to control the consumption of resources per day.
+
+## Session 2.5 - 2026 - 12 - 01
+
+**Goal:** Create the function crew_daily_needs to manage the crews consumption of resources per day
+
+**What I did:** I created the function so that it can take the sum for each astronaut consumption and give a global consumption of each resource for the whole day.
+
+**What went wrong / what I learned:** The function i wrote is supposes to use a formula that for a given resource, total consumption = sum over ( astronaut consumption * rateof consumption of resource per day per person). As expected the code didn't portray any error. I learnt the efficiency of loops and that dictionaries are very important for a programer.
+
+**Tests passing:** 15 / 47, (10 / 10 for Session 2)
+
+**Next time:** I will be working on a completely different part of the code marsbase\inventory.py.
