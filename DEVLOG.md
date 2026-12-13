@@ -87,4 +87,26 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **Next time:** I will be working on a completely different part of the code marsbase\inventory.py.
 
-# Session 3
+# Session 3 2026 - 12 - 13 to 
+
+# Session 3.1 - 2026 - 12 - 13
+**Goal:** Create a function Load_inventory to create a dictionary with the resources avialable.
+
+**What I did:** I created the function so that it will read through the inventory.cvs file, it will ignore the header and it will convert each row in an entry for a dictionary called, inventory.
+
+**What I learnt:** 
+
+**Tests passing:** 11 / 47, (1 / 7 for Session 3)
+
+**Next time:** I will be working on inventory.py to create a function which will save the dictionary about the crew in a CVS file.
+
+# Session 3.2 - 2026 - 12 - 13
+**Goal:** Create a function save_inventory to save the dictionary we created in a CVS file.
+
+**What I did:** I created the function a function which take the dictionary created and converts the entries to lines in a CVS file.
+
+**What I learnt:** I learnt that each time i complete a session idea i clear the raise error added by my mentor or i use the return keyword to return anything required at the end of each function so it would not load an error.
+
+**Tests passing:** 12 / 47, (2 / 7 for Session 3)
+
+**Next time:** I will be working on inventory.py to create a function which will save the dictionary about the crew in a CVS file.

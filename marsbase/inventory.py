@@ -19,6 +19,14 @@ def load_inventory(path=INVENTORY_FILE):
     """Read inventory.csv (columns: resource,amount) and return a dictionary
     {resource: amount as float}."""
     # TODO(S3.1)
+    inventory ={}
+    with open(path, encoding="utf-8") as file:
+        file.readline()
+        for line in file:
+            field  = line.strip().split(",")
+            if len(field) == 2:
+                inventory[field[0]] = float(field[1])
+    return inventory
     raise NotImplementedError("TODO S3.1")
 
 
@@ -26,7 +34,11 @@ def save_inventory(inventory, path):
     """Write the inventory back to a CSV file with the same format
     (header "resource,amount", then one line per resource)."""
     # TODO(S3.2): open with "w", write the header, then one line per item.
-    raise NotImplementedError("TODO S3.2")
+    with open(path, "w", encoding="utf-8") as file:
+        file.write("resource,amount\n")
+        for resource, amount in inventory.items():
+            file.write(f"{resource},{amount}\n")
+    #raise NotImplementedError("TODO S3.2")
 
 
 def add_stock(inventory, resource, amount):
