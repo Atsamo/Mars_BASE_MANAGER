@@ -203,3 +203,37 @@ One entry per work session, written by me at the end of the session, in my own w
 **Next time:** I will work on the C engine for the full simulation.
 
 
+# Session 5 - 2026 - 12 - 17 to 2026 - 12 - 17
+
+# Session 5.1 - 2026 - 12 - 17
+**Goal:** Create the apply_deliveries function.
+
+**What I did:** I created the apply_delivery function so that for every stock which comes in the current stock is adapted. the program first loops through all the number of deliveries planned. It then check if the given day is the day of delivery. Then it increments the resource to be delivered by the amount supplied.
+
+**What I learnt:** I learnt that pointers are used so that the parameters use const so that the function can only read and not modify the arrays. The * are the to serve as pointers to the first element of an array.
+
+**Test passing:** 29 / 47, (1 / 5 for Session 5)
+
+**Next time:** I will be working on the first_day_below function to detect when a given resource falls below a given amount
+
+# Session 5.3 - 2026 - 12 - 17
+**Goal:** Create the first_day_below function.
+
+**What I did:** I created the function so that it will scan throught the array containing the consumption for a given resource over the days. When the amount drops below a given threshold it returns that day and exit the loop
+
+**What I learnt:** I leant that the output of a code using return will depend of where the return statement is found.
+
+**Test passing:** 30 / 47, (2 / 5 for Session 5)
+
+**Next time:**  I will be working on the main part of the simulation engine.
+
+# Session 5.2 - 2026 - 12 - 17
+**Goal:** Create the simulate function to simulate the life of each resource.
+
+**What I did:** I created the function so that it will loop through the days for a given resource, simulate a day which passed then save the resource to the history. When there is a shortage it will be recorded and the total number of shortages will be counted and returned.
+
+**What I learnt/What went wrong:** I learnt that c is case sensitive and that before ever compiling you must save as its what cuased a certain error in the code.
+
+**Test passing:** 33 / 47, (5 / 5 for Session 5)
+
+**Next time:** I will be working on another python file called alerts.py.

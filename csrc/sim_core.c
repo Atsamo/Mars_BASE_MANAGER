@@ -81,11 +81,15 @@ double storm_factor(int day, int storm_start, int storm_length, double factor)
  * and adds deliv_amount[k] to resource number deliv_res[k].
  * For every delivery whose day equals `day`, add its amount to stock[...].
  * stock is an ARRAY passed by pointer: your changes are seen by the caller. */
-void apply_deliveries(double *stock, int day,
-                      const int *deliv_day, const int *deliv_res,
-                      const double *deliv_amount, int n_deliv)
+void apply_deliveries(double *stock, int day, const int *deliv_day, const int *deliv_res, const double *deliv_amount, int n_deliv)
 {
     /* TODO(S5.1): one loop over the deliveries, one if. */
+    int k;
+    for (k = 0; k < n_deliv; k++){ //this loops through all the deliveries.
+        if (deliv_day[k] == day){  //if the delivery day is equal to the current day, then we apply the delivery.
+            stock[deliv_res[k]] += deliv_amount[k]; //add the delivery amount to the stock of the corresponding resource.
+        }
+    }
 }
 
 /* Run the whole simulation.
@@ -117,18 +121,39 @@ void apply_deliveries(double *stock, int day,
  *           if stock[r] <= 0 and shortage_day[r] is still -1: shortage_day[r] = d
  *           history[d * n_res + r] = stock[r]
  */
-int simulate(const double *start_stock,
-             const double *production, const double *consumption,
-             int n_res, int n_days,
-             int energy_index,
-             int storm_start, int storm_length, double storm_cut,
-             const int *deliv_day, const int *deliv_res,
-             const double *deliv_amount, int n_deliv,
-             double *history, int *shortage_day)
+int simulate(const double *start_stock, const double *production, const double *consumption, int n_res, int n_days, int energy_index, int storm_start, int storm_length, double storm_cut, const int *deliv_day, const int *deliv_res, const double *deliv_amount, int n_deliv, double *history, int *shortage_day)
 {
     /* TODO(S5.2): follow the algorithm above step by step.
      * Start with the copy and row 0, run the tests, then add the loops. */
-    return 0;
+    double stock[16]; //local array to hold the stock of each resource.
+    int d, r, shortage = 0; //loop variables for days and resources.
+    double prod, factor; //local variables for production and storm factor.
+    for (r = 0; r < n_res; r++){
+        stock[r] = start_stock[r]; //copy start_stock into local array stock.
+        history[r] = stock[r]; //write row 0 of history.
+        shortage_day[r] = -1; //set every shortage_day to -1.
+    }
+    for (d = 1; d <= n_days; d++){
+        apply_deliveries(stock, d, deliv_day, deliv_res, deliv_amount, n_deliv);
+        factor = storm_factor(d, storm_start, storm_length, storm_cut); //get the storm factor for the current day.
+        for (r=0; r < n_res; r++){
+            prod = production[r];
+            if (r == energy_index){
+                prod *= factor; //if r is the energy resource, apply the storm factor.
+            }
+            stock[r] = simulate_day(stock[r], prod, consumption[r]); //simulate the day for resource r.
+            history[d * n_res + r] = stock[r]; //write the stock of resource r at the end of day d into history.
+            if (stock[r] <= 0 && shortage_day[r] == -1){
+                shortage_day[r] = d; //if stock is 0 or less and shortage_day is still -1, set shortage_day to current day.
+            }
+        }
+    }
+    for (r = 0; r < n_res; r++){
+        if (shortage_day[r] != -1){
+            shortage++; //count the number of resources that ran out at least once.
+        }
+    }
+    return shortage; //return the number of resources that ran out at least once.
 }
 
 /* Return the first index i where series[i] < threshold, or -1 if none.
@@ -136,6 +161,12 @@ int simulate(const double *start_stock,
 int first_day_below(const double *series, int n, double threshold)
 {
     /* TODO(S5.3): a loop that returns as soon as it finds the answer. */
+    int i;
+    for (i = 0; i < n; i++){
+        if (series[i] < threshold){
+            return i;
+        }
+    }
     return -1;
 }
 
