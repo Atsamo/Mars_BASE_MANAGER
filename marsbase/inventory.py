@@ -45,7 +45,12 @@ def add_stock(inventory, resource, amount):
     """Add amount to a resource (a delivery). Return the new amount.
     Raise KeyError if the resource is unknown, ValueError if amount <= 0."""
     # TODO(S3.3)
-    raise NotImplementedError("TODO S3.3")
+    if resource not in inventory:
+        raise KeyError(f"Unknown resource: {resource}")
+    if amount <= 0:
+        raise ValueError("Amount must be a positive number")
+    inventory[resource] += amount
+    return inventory[resource]
 
 
 def withdraw_stock(inventory, resource, amount):
@@ -53,7 +58,15 @@ def withdraw_stock(inventory, resource, amount):
     Raise KeyError if the resource is unknown, ValueError if amount <= 0
     or if there is not enough in stock (the stock must stay unchanged)."""
     # TODO(S3.4)
-    raise NotImplementedError("TODO S3.4")
+    if resource not in inventory:
+        raise KeyError(f"Unknown resource: {resource}")
+    if amount <= 0:
+        raise ValueError("Amount must be a positive number")
+    if inventory[resource] < amount:
+        raise ValueError("Stock can not be negative")
+    inventory[resource] -= amount
+    return inventory[resource]
+
 
 
 def load_equipment(path=EQUIPMENT_FILE):
@@ -63,6 +76,21 @@ def load_equipment(path=EQUIPMENT_FILE):
     energy_kwh_per_day are floats, and solar and working are booleans
     (True when the text is "yes")."""
     # TODO(S3.5): like load_inventory, with 6 columns and 2 booleans.
+    with open(path, encoding="utf-8") as file:
+        file.readline()
+        equipment = []
+        for line in file:
+            field = line.strip().split(",")
+            if len(field) == 6:
+                equipment.append({
+                    "name": field[0],
+                    "produces": field[1],
+                    "amount_per_day": float(field[2]),
+                    "energy_kwh_per_day": float(field[3]),
+                    "solar": field[4].lower() == "yes",
+                    "working": field[5].lower() == "yes"
+                })
+    return equipment
     raise NotImplementedError("TODO S3.5")
 
 
@@ -73,6 +101,17 @@ def daily_production(equipment):
     Every resource of RESOURCES must appear in production (0.0 if nothing).
     Return them as a tuple (production, machine_energy)."""
     # TODO(S3.6)
+    production = {"oxygen": 0.0, "water": 0.0, "food": 0.0, "energy": 0.0}
+    machine_energy = 0.0
+
+    for item in equipment:
+        if not item["working"]:
+            continue
+        resource = item["produces"]
+        production[resource] += item["amount_per_day"]
+        machine_energy += item["energy_kwh_per_day"]
+
+    return production, machine_energy
     raise NotImplementedError("TODO S3.6")
 
 

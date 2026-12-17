@@ -96,17 +96,64 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **What I learnt:** 
 
-**Tests passing:** 11 / 47, (1 / 7 for Session 3)
+**Tests passing:** 16 / 47, (1 / 7 for Session 3)
 
-**Next time:** I will be working on inventory.py to create a function which will save the dictionary about the crew in a CVS file.
+**Next time:** I will be working on inventory.py to create a function which will save the dictionary about the inventory in a CVS file.
 
 # Session 3.2 - 2026 - 12 - 13
 **Goal:** Create a function save_inventory to save the dictionary we created in a CVS file.
 
-**What I did:** I created the function a function which take the dictionary created and converts the entries to lines in a CVS file.
+**What I did:** I created the function which take the dictionary created and converts the entries to lines in a CVS file.
 
 **What I learnt:** I learnt that each time i complete a session idea i clear the raise error added by my mentor or i use the return keyword to return anything required at the end of each function so it would not load an error.
 
-**Tests passing:** 12 / 47, (2 / 7 for Session 3)
+**Tests passing:** 17 / 47, (2 / 7 for Session 3)
 
-**Next time:** I will be working on inventory.py to create a function which will save the dictionary about the crew in a CVS file.
+**Next time:** I will be working on inventory.py to create a function which will add an amount of a resource to that resource.
+
+# Session 3.3 - 2026 - 12 - 13
+**Goal:** Create a function add_inventory to add the amount of a certain resource.
+
+**What I did:** I created the function which takes the dictionary for inventory and increments the amount of a resource by the amount passed to the function.
+
+**WHat I learnt:** I learnt that values of values of keys can be modified in a dictionary like in a list.
+
+**Tests passing:** 18 / 47, (3 / 7 for Session 3)
+
+**Next time:** I will be working on inventory.py to create a function to take an amount from the stock and return the new stock.
+
+# Session 3.4 - 2026 - 12 - 15
+**Goal:** Create a function withdraw_stock to withdraw an amount of a certain resource from the stock and return the stock.
+
+**What I did:** I created the function to decrease a certain amount of a resource in the stock after that amount is withdrawn.
+
+**What I learnt:** I learnt that for large functions, the return can be sensitive if the incorrect variable is returned.
+
+**Test passing:**19 / 47, (4 / 7 for Session 3)
+
+**Next time:**  I will create the function to scan through the equipment.cvs and create a list of dictionary for equipments.
+
+# Session 3.5 - 2026 - 12 - 15
+**Goal:** Create a function load_equipment to take the lines in equipment.cvs and return a list of dictionaries.
+
+**What I did:** I created the function to read each line of the equipment.cvs then ignores the header and forms a list of dictionaries with the rest.
+
+**What I learnt:** I learnt that 
+
+**Test passing:**20 / 47, (5 / 7 for Session 3)
+
+**Next time:**  I will create the function to return a tuple about the energy used by the various machines.
+
+# Session 3.6 - 2026 - 12 - 16
+**Goal:** Create a function daly production to return a tuple concerning the total energy used by machines and total production.
+
+**What I did:** I created the function to read each line of the equipment.cvs then ignores the header and forms a list of dictionaries with the rest.
+
+**What I learnt:** I learnt that if you skip some steps you might end up removing the sense in a code.
+
+**Test passing:**22 / 47, (7 / 7 for Session 3)
+
+**Next time:**  I will be working on the C engine of the code.
+
+
+
