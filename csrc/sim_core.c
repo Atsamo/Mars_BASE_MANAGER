@@ -148,6 +148,7 @@ int simulate(const double *start_stock, const double *production, const double *
             }
         }
     }
+    
     for (r = 0; r < n_res; r++){
         if (shortage_day[r] != -1){
             shortage++; //count the number of resources that ran out at least once.
