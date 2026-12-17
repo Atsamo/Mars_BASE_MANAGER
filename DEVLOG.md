@@ -87,7 +87,7 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **Next time:** I will be working on a completely different part of the code marsbase\inventory.py.
 
-# Session 3 2026 - 12 - 13 to 
+# Session 3 2026 - 12 - 13 to 2026 - 12 - 16
 
 # Session 3.1 - 2026 - 12 - 13
 **Goal:** Create a function Load_inventory to create a dictionary with the resources avialable.
@@ -155,5 +155,51 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **Next time:**  I will be working on the C engine of the code.
 
+
+# Session 4 - 2026 -12 - 17 to 2026 - 12 - 17
+
+# Session 4.1 - 2026 - 12 - 17
+**Goal:** Create the clamp_stock function so that it returns 0 for numbers <0 and returns the number for positive numbers.
+
+**What I did:** I created clamp_stock using C language. Its role is to return 0 for negative numbers and the number itself for positive numbers.
+
+**What I learnt:** I went back to revise most of C basics so that i can continue this part.
+
+**Test passing:**23 / 47, (6 / 11 for Session 4)
+
+**Next time:** I will be working on the function to compute the stock at the end of each day.
+
+# Session 4.2 - 2026 - 12 - 17
+**Goal:** Create the simulate_day function to simulate the stock after one day.
+
+**What I did:** I created the function so that it willl return the maximum value between 0 and (stock + what is produced - what is used).
+
+**What I learnt:** I learnt that the function built aabove is a function which behaves like Maximum(0, number). Also the build.bat must be ran before testing so that it actually permits the C file to be used.
+
+**Test passing:** 24 / 47, (7 / 11 for Session 4)
+
+**Next time:** i will work on the function to return the number of days the stock will last.
+
+# Session 4.3 - 2026 - 12 - 17
+**Goal:** Create the function days_of_autonomy to find the number of days of autonomy of the stock.
+
+**What I did:** I created the function so that it checks first if more is produced. If its the case it will return -1 meaning  the stock wont run out and else it will return       stock/ (what is used - what is produced)
+
+**What I learnt:** I learnt that you can directly return what is to be computed instead of storing it in a variable before returning which saves memory space and improves spead.
+
+**Test passing:** 25 / 47, (8 / 11 for Session 4)
+
+**Next time:** i will work on the function to simulate if a day is in a dust storm on mars.
+
+# Session 4.4 - 2026 - 12 - 17
+**Goal:** Create the function storm_factor to return the storm factor.
+
+**What I did:** The code checks whether a given day will be coverd during a storm so there is a condition stom start<= day < (storm start + storm lenght).
+
+**What I learnt:** The storm starts at storm start so when storm start + storm length arrives, the storm is already over hence for the second part of the comparism, < is used and not <=
+
+**Test passing:** 28 / 47, (11 / 11 for Session 4)
+
+**Next time:** I will work on the C engine for the full simulation.
 
 

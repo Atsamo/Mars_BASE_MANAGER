@@ -22,6 +22,9 @@
 double clamp_stock(double value)
 {
     /* TODO(S4.1): one if statement. */
+    if (value < 0.0) {
+        return 0.0;
+    }
     return value;
 }
 
@@ -32,6 +35,7 @@ double clamp_stock(double value)
 double simulate_day(double stock, double production, double consumption)
 {
     /* TODO(S4.2): one line, reuse clamp_stock(). */
+    stock = clamp_stock(stock + production - consumption);
     return stock;
 }
 
@@ -43,7 +47,13 @@ double simulate_day(double stock, double production, double consumption)
 double days_of_autonomy(double stock, double production, double consumption)
 {
     /* TODO(S4.3): compute net, handle the "forever" case first. */
-    return 0.0;
+    double net = production - consumption;
+    if (net >= 0.0){
+        return -1.0; // forever so if more is produced than consumed the stock will not run out.
+    }
+    else{
+        return stock / (consumption - production); // stock / (-net) = stock / (consumption - production)
+    }
 }
 
 /* Dust storms on Mars hide the Sun and cut solar power.
@@ -55,7 +65,12 @@ double days_of_autonomy(double stock, double production, double consumption)
 double storm_factor(int day, int storm_start, int storm_length, double factor)
 {
     /* TODO(S4.4): one condition with && (careful with the last day). */
-    return 1.0;
+    if (day >= storm_start && day < storm_start + storm_length){
+        return factor;
+    }
+    else{
+        return 1.0;
+    }
 }
 
 /* ===================================================================
