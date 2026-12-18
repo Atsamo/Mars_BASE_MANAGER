@@ -203,7 +203,7 @@ One entry per work session, written by me at the end of the session, in my own w
 **Next time:** I will work on the C engine for the full simulation.
 
 
-# Session 5 - 2026 - 12 - 17 to 2026 - 12 - 17
+# Session 5 - 2026 - 12 - 17 to 2026 - 12 - 18
 
 # Session 5.1 - 2026 - 12 - 17
 **Goal:** Create the apply_deliveries function.
@@ -237,3 +237,51 @@ One entry per work session, written by me at the end of the session, in my own w
 **Test passing:** 33 / 47, (5 / 5 for Session 5)
 
 **Next time:** I will be working on another python file called alerts.py.
+
+# Session 6 - 2026 - 12 - 17 to
+
+# Session 6.1 - 2026 - 12 - 17
+**Goal:** Create the status function to identify thestatus of a resource.
+
+**What I did:**I created the function so that it will take a given days left for the stock and determine if its critical, warning or OK.
+
+**What I learnt/What went wrong:** All went fine when running this function, Basic if elif else blocks where used.
+
+**Test passing:** 40 / 47, (7 / 10 for Session 6)
+
+**Next time:** I will create the builld_alerts.
+
+# Session 6.2 - 2026 - 12 - 17
+**Goal:** Create the build_alert function to compute the days of autonomy of a resource.
+
+**What I did:** I use the function core.days_of_autonomy from C to do the calculation and Python takes the descision and returns a list of tuple with the resource,days and status.
+
+**What I learnt/What went wrong:**
+
+**Test passing:**41 / 47, (8 / 10 for Session 4)
+
+**Next time:** I will create the first_shortage function to detext any shortages for a resource.
+
+# Session 6.3 - 2026 - 12 - 17
+**Goal:** Create the first_shortage function to return the first function to run out.
+
+**What I did:** I created the first shortage function. It takes a dictionary of dictionaries result and extract everything concerning shortage. Then, it wil set the earliest day to none and earliest resource to none. It will the loop through the resources dictionary so it takes the resources in order. Then it will returnn a tuple (earliest_resource, earliest_day) for the first resource to run out.
+
+**What went wrong:** The code ran correctly.
+
+**Test passing:** 42 / 47, (9 / 10 for Session 6)
+
+**Next time:**I will be working on the format_report function to clearly present the reports.
+
+# Session 6.4 - 2026 - 12 - 17
+**Goal:** Create the format_report function.
+
+**What I did:** I created the function so that it will format all the alerts in the form of a table. Basically our function takes tuples procvided , add additional space where required and combine it into a a string to be an entry in the list
+
+**What went wrong:** Everything worked well.
+
+**Test passing:** 43 / 47, (10 / 10 for Session 6)
+
+**Next time:** I wll be working on cli.py for our interactive menu and produce our charts
+
+# Session 7 - 2026 - 12 - 17 to

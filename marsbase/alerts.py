@@ -13,7 +13,15 @@ def status_for(days):
     - days < WARNING_DAYS                 -> "WARNING"
     - otherwise                           -> "OK"
     Examples: -1 -> "OK", 3.5 -> "CRITICAL", 12 -> "WARNING", 391 -> "OK" """
-    # TODO(S6.1): the order of the tests matters.
+    # TODO(S6.1): the order of the tests matters
+    if days == -1:
+        return "OK"
+    elif days < CRITICAL_DAYS:
+        return "CRITICAL"
+    elif days < WARNING_DAYS:
+        return "WARNING"    
+    else:
+        return "OK"
     raise NotImplementedError("TODO S6.1")
 
 
@@ -23,6 +31,12 @@ def build_alerts(inventory, production, consumption):
     and its status. Return a list of tuples (resource, days, status),
     in the order of RESOURCES."""
     # TODO(S6.2)
+    stock = []
+    for resource in RESOURCES:
+        days = core.days_of_autonomy(inventory[resource], production[resource], consumption[resource])
+        status = status_for(days)
+        stock.append((resource, days, status))
+    return stock
     raise NotImplementedError("TODO S6.2")
 
 
@@ -32,7 +46,17 @@ def first_shortage(result):
     nothing runs out. result["shortage_day"] is {resource: day or -1}.
     If two resources run out the same day, keep the first in RESOURCES order."""
     # TODO(S6.3): keep the smallest day, ignore the -1.
-    raise NotImplementedError("TODO S6.3")
+    shortages = result["shortage_day"]
+    earliest_day = None
+    earliest_resource = None
+    for resource in RESOURCES:
+        day = shortages[resource]
+        if day != -1 and (earliest_day is None or day < earliest_day):
+            earliest_day = day
+            earliest_resource = resource
+    if earliest_resource is not None:
+        return (earliest_resource, earliest_day)
+    return None
 
 
 def format_report(alerts):
@@ -45,4 +69,12 @@ def format_report(alerts):
     followed by " days", or the word "forever" followed by 5 spaces;
     then two spaces and the status. Lines are joined with "\\n"."""
     # TODO(S6.4): string formatting with % or f-strings.
+    lines = []
+    for resource, days, status in alerts:
+        if days == -1:
+            days_col = f"{'forever':<12}"
+        else:
+            days_col = f"{days:7.1f} days"
+        lines.append(f"{resource:<8} {days_col}  {status}")
+    return "\n".join(lines)
     raise NotImplementedError("TODO S6.4")
