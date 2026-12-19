@@ -284,4 +284,37 @@ One entry per work session, written by me at the end of the session, in my own w
 
 **Next time:** I wll be working on cli.py for our interactive menu and produce our charts
 
-# Session 7 - 2026 - 12 - 17 to
+# Session 7 - 2026 - 12 - 18 to
+
+# Session 7.1 - 2026 - 12 - 18
+**Goal:** Create the ask_choice function.
+
+**What I did:** I created the function called ask_choice. This function will run infinitely (due to while true) and will only end if the if block in the while block is true as the code will meet return. It has two parameters; prompt( which is a string) and valid_value which willl durely be a list of strings. So this function is going to check if the answer to prompt by the user falls in valid_values.
+
+**What went wrong:** No bug arised.
+
+**Test passing:** 44 / 47, (1 / 4 for Session 7)
+
+**Next time:** I will be working on the ask_positive number function in the cli.py.
+
+# Session 7.2 - 2026 - 12 - 18
+**Goal:** Create the ask_positive_number function.
+
+**What I did:** I created the function called ask_positive_number. This function takes an input prompt which will be a string. Know the answer to that string is turned into a float using float(answer) in a try block and when the answer is >0 it returns the number and when its < = 0 it ask the user for a positive number. It will raise value error if the answer cant be converted to a float.
+
+**What went wrong:** No bug arised.
+
+**Test passing:** 45 / 47, (2 / 4 for Session 7)
+
+**Next time:** Next time i will be working on the main function in the cli.py.
+
+# Session 7.3 - 2026 - 12 - 19
+**Goal:** Create the main function.
+
+**What I did:** I created the function main. The main function is the base part of the program. the program willl load the base( the class that was already declared). Then, it prints base loaded. All the predifined 7 functions are stored as values ofdictionary keys from 1 to 7. An infinite loop while True is going to be used. It prints the MENU. We will pass the string "Your choice" and a list of numbers from 1 to 8 but the numbers will be recorded as strings. We will use ask_choice function to take care about asking for input and invalid choices. If the input is 8 it will display goodbye and end, else it will pick the corresponding function in our dictionary using the input as a key and run it. If any error arises it wont crash it would print Error is : ----. where ---- is the error gotten.
+
+**What went wrong:** 
+
+**Test passing:** 47 / 47, (4 / 4 for Session 7)
+
+**Next time:** We have reached our first mile stone of completing thie first 7 sessions.

@@ -24,6 +24,11 @@ def ask_choice(prompt, valid_choices):
     valid_choices. Print "Invalid choice, try again." after each wrong
     answer. Return the valid answer."""
     # TODO(S7.1): a while loop left only with return.
+    while True:
+        answer = input(prompt).strip()
+        if answer in valid_choices:
+            return answer
+        print("Invalid choice, try again.")
     raise NotImplementedError("TODO S7.1")
 
 
@@ -32,6 +37,16 @@ def ask_positive_number(prompt):
     Print "Please type a positive number." after each wrong answer
     (text that is not a number, zero, or negative). Return a float."""
     # TODO(S7.2): while + try/except ValueError around float().
+    while True:
+        answer = input(prompt).strip()
+        try:
+            number = float(answer)
+            if number > 0:
+                return number
+            else:
+                print("Please type a positive number.")
+        except ValueError:
+            print("Please type a positive number.")
     raise NotImplementedError("TODO S7.2")
 
 
@@ -113,4 +128,22 @@ def main():
     base = Base()
     print("Base loaded:", len(base.crew), "astronauts.")
     # TODO(S7.3): a dictionary {"1": action_show_crew, ...} makes it short.
-    raise NotImplementedError("TODO S7.3")
+    action = {
+            "1": action_show_crew,
+            "2": action_add,
+            "3": action_remove,
+            "4": action_alerts,
+            "5": action_delivery,
+            "6": action_simulate,
+            "7": action_save }
+    while True:
+        print(MENU)
+        choice = ask_choice("Your choice: ", [str(i) for i in range(1, 9)])
+        if choice == "8":
+            print("Goodbye!")
+            break
+        try:
+            action[choice](base)
+        except Exception as e:
+            print("Error:", e)
+    #raise NotImplementedError("TODO S7.3")
